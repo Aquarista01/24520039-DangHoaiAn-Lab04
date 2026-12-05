@@ -1,89 +1,19 @@
-# AI Failure Audit
+# AI failure audit · Review Desk
 
-## Component Prop Incorrectly Reported as Unused
+Codex generated the homework implementation, tests and documentation. The checks below were executed against the branch in the local development environment.
 
-### Observation
+### Red test and runner setup
 
-During author-side verification of the previous guide version,
-ESLint reported the Detail component prop as unused although
-it was rendered in JSX.
+The initial test invocation tried to import Vitest from a worktree before installing its local dependencies. After installation, the Windows sandbox also rejected a rename in the default temporary directory. Pointing TEMP and TMP to a directory under the local node_modules allowed Vitest to reach the intended failure: it could not resolve the proposed domain module. The checked-in domain test predates that implementation.
 
-### Evidence
+Running three full regression suites at once saturated the test host. Final verification runs each branch separately with two workers.
 
-Command: npm run lint
+### Database and timing review
 
-Diagnostic:
-'Detail' is assigned a value but never used  no-unused-vars
+The filing rule belongs on the server. The first implementation declared the compound uniqueness index after compiling its Mongoose model. During review the index declaration was moved onto the schema before model compilation, and startup waits for index initialization. Refresh and a repeated POST both returned the same receipt.
 
-The earlier implementation used this prop in PersonDetailRoute.jsx.
-The revised guide places the lazy route in App.jsx.
+The browser requests a fresh server timestamp when the document becomes visible. The display is recalculated from the absolute deadline each tick, so missed intervals are never added to an accumulator. A real MongoDB 7.0.24 verification fixture set a test case deadline in the past. A new, otherwise valid submission received HTTP 410. The shared validator also returned HTTP 400 for an unsupported ground and short statement.
 
-### Cause
+### Verification boundary
 
-The original rule configuration set varsIgnorePattern but omitted
-argsIgnorePattern for uppercase component parameters.
-
-### Correction
-
-Add argsIgnorePattern: '^[A-Z_]' to the no-unused-vars configuration.
-
-### Verification
-
-Author-side lint passed after correcting the previous guide version.
-
-This entry does not claim that the failure occurred on the student's
-Windows computer.
-
-Expected failing contract tests are TDD evidence, not AI failures.
-
-
-## Keyboard Check Ran Before Home Rendered
-
-### Observation
-
-The first automated Chrome run reached the production preview keyboard
-check and failed the assertion that the first Tab focused the skip link.
-
-### Evidence
-
-Chrome 157.0.8103.79 returned false for the comparison between
-document.activeElement and the skip link. The automation sent Tab after
-page.goto() without waiting for the Home heading to appear.
-
-### Correction
-
-Wait for the Home heading before sending Tab. Reload the document to reset
-focus before testing the profile link.
-
-### Verification
-
-The full Chrome rerun passed the keyboard checks on both dev and preview.
-The production run also measured zero CLS in all four scenarios.
-
-
-## Required Marker Changed Label Text in Validation Tests
-
-### Observation
-
-The initial Exercise 1.3 validation implementation rendered an asterisk
-as text inside each required field label. After implementation, all five
-InputField tests failed when using getByLabelText with an exact label.
-
-### Evidence
-
-Command: npm.cmd test
-
-Vitest reported 5 failed and 31 passed. Testing Library reported
-"Unable to find a label with the text of: Full name" even though
-the label had a matching for attribute and the input was required.
-
-### Correction
-
-Render the decorative asterisk through a CSS pseudo-element on an
-aria-hidden span. Keep the native required attribute and label association.
-
-### Verification
-
-All 36 tests passed after the correction. Chrome confirmed that all three
-inputs kept distinct label associations and that the error descriptions
-were added and removed as validation feedback changed.
+Browser checks cover both dossier routes, an unknown player, context-field errors, a persisted receipt, narrow reflow and a visibility event that contacts the time endpoint. The local clock offset estimates network travel time using the request midpoint. Exact network latency is not measurable by this client.
