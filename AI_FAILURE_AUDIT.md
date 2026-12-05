@@ -1,89 +1,19 @@
-# AI Failure Audit
+# AI failure audit · First Impressions
 
-## Component Prop Incorrectly Reported as Unused
+Codex generated the homework implementation, tests and documentation. The checks below were executed against the branch in the local development environment.
 
-### Observation
+### Red test and runner setup
 
-During author-side verification of the previous guide version,
-ESLint reported the Detail component prop as unused although
-it was rendered in JSX.
+The initial test invocation tried to import Vitest from a worktree before installing its local dependencies. After installation, the Windows sandbox also rejected a rename in the default temporary directory. Pointing TEMP and TMP to a directory under the local node_modules allowed Vitest to reach the intended failure: it could not resolve the proposed domain module. The checked-in domain test predates that implementation.
 
-### Evidence
+Running three full regression suites at once produced timeouts in inherited exercise tests. Final verification runs each branch separately with two workers. No assertions or timeout thresholds were relaxed.
 
-Command: npm run lint
+### Concurrency and input review
 
-Diagnostic:
-'Detail' is assigned a value but never used  no-unused-vars
+The ordered list and score derive from the persisted swipe stack. The revision is a monotonically increasing write guard, including after undo. Two concurrent writes using the same revision produced one HTTP 201 and one HTTP 409, and the history grew by one record. The browser check reloads the deck between decisions and verifies that the end-of-deck state can be undone.
 
-The earlier implementation used this prop in PersonDetailRoute.jsx.
-The revised guide places the lazy route in App.jsx.
+During review, the gesture surface allowed native vertical panning. That could cancel an upward touch swipe before the pointer-up handler. The card now reserves single-pointer movement for the deck and permits pinch zoom. A Chrome touch-emulation check sends an upward contact gesture and verifies the next profile and undo. The page remains scrollable outside the card.
 
-### Cause
+### Verification boundary
 
-The original rule configuration set varsIgnorePattern but omitted
-argsIgnorePattern for uppercase component parameters.
-
-### Correction
-
-Add argsIgnorePattern: '^[A-Z_]' to the no-unused-vars configuration.
-
-### Verification
-
-Author-side lint passed after correcting the previous guide version.
-
-This entry does not claim that the failure occurred on the student's
-Windows computer.
-
-Expected failing contract tests are TDD evidence, not AI failures.
-
-
-## Keyboard Check Ran Before Home Rendered
-
-### Observation
-
-The first automated Chrome run reached the production preview keyboard
-check and failed the assertion that the first Tab focused the skip link.
-
-### Evidence
-
-Chrome 157.0.8103.79 returned false for the comparison between
-document.activeElement and the skip link. The automation sent Tab after
-page.goto() without waiting for the Home heading to appear.
-
-### Correction
-
-Wait for the Home heading before sending Tab. Reload the document to reset
-focus before testing the profile link.
-
-### Verification
-
-The full Chrome rerun passed the keyboard checks on both dev and preview.
-The production run also measured zero CLS in all four scenarios.
-
-
-## Required Marker Changed Label Text in Validation Tests
-
-### Observation
-
-The initial Exercise 1.3 validation implementation rendered an asterisk
-as text inside each required field label. After implementation, all five
-InputField tests failed when using getByLabelText with an exact label.
-
-### Evidence
-
-Command: npm.cmd test
-
-Vitest reported 5 failed and 31 passed. Testing Library reported
-"Unable to find a label with the text of: Full name" even though
-the label had a matching for attribute and the input was required.
-
-### Correction
-
-Render the decorative asterisk through a CSS pseudo-element on an
-aria-hidden span. Keep the native required attribute and label association.
-
-### Verification
-
-All 36 tests passed after the correction. Chrome confirmed that all three
-inputs kept distinct label associations and that the error descriptions
-were added and removed as validation feedback changed.
+Chrome exercised real HTTP requests and a local MongoDB 7.0.24 process. Tests cover keyboard arrows and Backspace, mouse drags, touch, buttons, refresh and stale revisions. Physical phone gestures and multi-user account authentication are outside the scope of this anonymous classroom deck.
