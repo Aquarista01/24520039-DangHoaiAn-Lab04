@@ -1,0 +1,40 @@
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+.profile {
+  padding: clamp(1.5rem, 6vw, 4.5rem);
+  border-radius: 1rem;
+  border: 2px solid #653642;
+  box-shadow: 5px 6px 0 #653642;
+  background:
+    radial-gradient(ellipse at 90% 8%, #f1b6a1, transparent 55%), #f7dacf;
+  color: #3b2130;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+.profile h2 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin: 0.4em 0 0.25em;
+}
+.profile p {
+  font:
+    1.5rem/1.45 Georgia,
+    serif;
+  margin: 0;
+}
+.choices {
+  margin-top: 1.55rem;
+}
+.choices button {
+  text-transform: capitalize;
+}
+@media (max-width: 44rem) {
+  .desk {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --paper: #fff5ed;
+  --ink: #202925;
+  --accent: #803843;
+  --line: #b7bcb3;
+}
+body {
+  margin: 0;
+  font:
+    1.05rem/1.55 'Segoe UI',
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+header,
+main,
+footer {
+  width: min(72rem, 92%);
+  margin: auto;
+}
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+header strong {
+  font:
+    bold 1.35rem Georgia,
+    serif;
+}
+nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+main {
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.7rem, 7vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  margin: 0 0 0.6rem;
+}
+h2 {
+  font-size: 1.65rem;
+}
+p {
+  max-width: 65ch;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+button,
+select,
+textarea,
+input {
+  font: inherit;
+}
+button,
+.pill {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  padding: 0.55rem 1rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+button:hover,
+.pill:hover {
+  background: #e4e7dd;
+}
+button[aria-pressed='true'],
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover {
+  background: #192e26;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #985100;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -6rem;
+  padding: 0.7rem;
+  background: white;
+  z-index: 2;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.panel {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.kicker {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0 2rem;
+  font-size: 0.9rem;
+}
+[role='alert'] {
+  color: #872326;
+}
+dl {
+  margin: 1rem 0;
+}
+dd {
+  margin: 0;
+  font-weight: 650;
+}
+@media (max-width: 35rem) {
+  header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  main {
+    padding-top: 2rem;
+  }
+}
