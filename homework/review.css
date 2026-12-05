@@ -1,0 +1,47 @@
+.grid {
+  margin-top: 2rem;
+  align-items: start;
+}
+.panel h2:first-child {
+  margin-top: 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+.clock {
+  font:
+    2.5rem/1.1 ui-monospace,
+    monospace;
+  margin: 0.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+label {
+  font-weight: 600;
+}
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #6c7874;
+  border-radius: 0.3rem;
+  padding: 0.55rem;
+  background: white;
+  color: var(--ink);
+}
+textarea {
+  resize: vertical;
+}
+[aria-invalid='true'] {
+  border-color: #872326;
+}
+main > a + h1 {
+  margin-top: 0.4em;
+}
