@@ -1,89 +1,25 @@
-# AI Failure Audit
+# AI failure audit · Field Index
 
-## Component Prop Incorrectly Reported as Unused
+Codex generated the homework implementation, tests and documentation. The checks below were executed against the branch in the local development environment.
 
-### Observation
+### Red test and runner setup
 
-During author-side verification of the previous guide version,
-ESLint reported the Detail component prop as unused although
-it was rendered in JSX.
+The initial test invocation tried to import Vitest from a worktree before installing its local dependencies. After installation, the Windows sandbox also rejected a rename in the default temporary directory. Pointing TEMP and TMP to a directory under the local node_modules allowed Vitest to reach the intended failure: it could not resolve the proposed domain module. The checked-in domain test predates that implementation.
 
-### Evidence
+Running three full regression suites at once produced timeouts in inherited exercise tests. Final verification runs each branch separately with two workers. No assertions or timeout thresholds were relaxed.
 
-Command: npm run lint
+### Accessible names
 
-Diagnostic:
-'Detail' is assigned a value but never used  no-unused-vars
+The first axe run reported `label-content-name-mismatch` on all four photograph buttons. An explicit `aria-label` omitted the visible category. Removing that override lets the image description, category and title supply the name. The browser check now opens a plate by its accessible name and checks focus after Escape.
 
-The earlier implementation used this prop in PersonDetailRoute.jsx.
-The revised guide places the lazy route in App.jsx.
+### Performance and image review
 
-### Cause
+The first client-only build scored 99 in the default mobile Lighthouse performance audit. Preloading the first photograph improved largest contentful paint, but the score stayed at 99. The build now renders the two public routes to HTML from the same React components, inlines the small stylesheet and hydrates the matching URL. The measured result is in [the Lighthouse summary](checks/lighthouse-result.json).
 
-The original rule configuration set varsIgnorePattern but omitted
-argsIgnorePattern for uppercase component parameters.
+Reviewing the source photographs exposed an inaccurate description of the Falcon 9. It is standing on the pad in the photograph. The description now identifies the towers and the floodlit rocket. Reviewing the desktop preview also exposed a cropped portrait, so the thumbnail is aligned to the top.
 
-### Correction
+### Architecture and verification boundary
 
-Add argsIgnorePattern: '^[A-Z_]' to the no-unused-vars configuration.
+Filters and the open plate are derived from the address bar. Native modal behavior makes other page controls inert. Browser checks cover the filter, a copied URL, Forward, reload, keyboard dismissal and restored focus, a missing photo, the notes route and reflow at 320 CSS pixels. The axe scans and keyboard exercises cover those states. An independent assistive-technology evaluation is outside the recorded evidence.
 
-### Verification
-
-Author-side lint passed after correcting the previous guide version.
-
-This entry does not claim that the failure occurred on the student's
-Windows computer.
-
-Expected failing contract tests are TDD evidence, not AI failures.
-
-
-## Keyboard Check Ran Before Home Rendered
-
-### Observation
-
-The first automated Chrome run reached the production preview keyboard
-check and failed the assertion that the first Tab focused the skip link.
-
-### Evidence
-
-Chrome 157.0.8103.79 returned false for the comparison between
-document.activeElement and the skip link. The automation sent Tab after
-page.goto() without waiting for the Home heading to appear.
-
-### Correction
-
-Wait for the Home heading before sending Tab. Reload the document to reset
-focus before testing the profile link.
-
-### Verification
-
-The full Chrome rerun passed the keyboard checks on both dev and preview.
-The production run also measured zero CLS in all four scenarios.
-
-
-## Required Marker Changed Label Text in Validation Tests
-
-### Observation
-
-The initial Exercise 1.3 validation implementation rendered an asterisk
-as text inside each required field label. After implementation, all five
-InputField tests failed when using getByLabelText with an exact label.
-
-### Evidence
-
-Command: npm.cmd test
-
-Vitest reported 5 failed and 31 passed. Testing Library reported
-"Unable to find a label with the text of: Full name" even though
-the label had a matching for attribute and the input was required.
-
-### Correction
-
-Render the decorative asterisk through a CSS pseudo-element on an
-aria-hidden span. Keep the native required attribute and label association.
-
-### Verification
-
-All 36 tests passed after the correction. Chrome confirmed that all three
-inputs kept distinct label associations and that the error descriptions
-were added and removed as validation feedback changed.
+The final gallery build scored 99 for performance while another test suite was running and 100 in the isolated repeat. Both runs scored 100 for accessibility. The linked JSON records the isolated run and its timing metrics.
