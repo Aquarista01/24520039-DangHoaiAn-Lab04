@@ -53,3 +53,7 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+.plate img[src$='astronaut.webp'] {
+  object-position: center top;
+}

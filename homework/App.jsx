@@ -89,6 +89,7 @@ function Gallery() {
               width={p.width}
               height={p.height}
               fetchPriority={i === 0 ? 'high' : 'auto'}
+              loading={i === 0 ? 'eager' : 'lazy'}
             />
             <span className="kicker">{p.category}</span>
             <strong>{p.title}</strong>
@@ -132,6 +133,20 @@ function Gallery() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  const main = useRef(null);
+  useEffect(() => {
+    const title = main.current?.querySelector('h1')?.textContent || 'Gallery';
+    document.title = title + ' | Field Index';
+    if (
+      previousPath.current !== pathname &&
+      !document.querySelector('dialog[open]')
+    ) {
+      main.current?.focus();
+    }
+    previousPath.current = pathname;
+  }, [pathname]);
   return (
     <>
       <a className="skip" href="#content">
@@ -146,7 +161,7 @@ export default function App() {
           <NavLink to="/notes">Source notes</NavLink>
         </nav>
       </header>
-      <main id="content" tabIndex={-1}>
+      <main ref={main} id="content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Gallery />} />
           <Route
