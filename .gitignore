@@ -5,3 +5,7 @@ coverage/
 .vitest/
 *.local
 *.log
+
+.env
+.env.*
+!.env.example
