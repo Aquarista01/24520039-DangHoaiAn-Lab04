@@ -1,0 +1,55 @@
+.filters {
+  margin-top: 1.5rem;
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.plate {
+  padding: 0 0 0.7rem;
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: #ced2c7;
+}
+.plate .kicker {
+  margin-top: 0.65rem;
+}
+.plate strong {
+  font:
+    1.8rem Georgia,
+    serif;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  padding: 1.25rem;
+  width: min(36rem, 92vw);
+  max-height: 90dvh;
+}
+dialog img {
+  width: 100%;
+  height: auto;
+  max-height: 48dvh;
+  object-fit: contain;
+  background: #18231f;
+}
+dialog::backdrop {
+  background: #071711cc;
+}
+@media (max-width: 34rem) {
+  .plates {
+    grid-template-columns: 1fr;
+  }
+}
